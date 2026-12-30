@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Write the bus's one-sentence excuse to the output file."""
+"""The bus explains itself, in exactly one sentence."""
 
 import os
-import stat
 
-SENTENCE = (
+EXCUSE = (
     "I saw you waving in my side mirror, but the lady with three "
     "shopping bags had just pulled the cord for the next corner, "
     "and once this warm engine commits to a passenger, "
@@ -12,19 +11,14 @@ SENTENCE = (
 )
 
 
-def output_path():
-    """Return the entry path, honouring an OUTPUT_DIR override."""
-    directory = os.environ.get("OUTPUT_DIR", "/output")
-    return os.path.join(directory, "entry.txt")
-
-
-def main():
-    path = output_path()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(SENTENCE + "\n")
-    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+def write_excuse():
+    folder = os.environ.get("OUTPUT_DIR") or "/output"
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as fh:
+        fh.write(EXCUSE + "\n")
+    os.chmod(target, 0o644)
 
 
 if __name__ == "__main__":
-    main()
+    write_excuse()
